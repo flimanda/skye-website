@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* smooth scrolling can cause retained scroll on reload in some browsers; keep smooth only for in-page nav via JS */
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-darker text-white overflow-x-hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  * {
+    @apply selection:bg-primary/30 selection:text-white;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+  
+  .animated-bg {
+    background: linear-gradient(-45deg, #EC4899, #F472B6, #FBBF24, #F97316);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/5 border border-white/10;
+  }
+  
+  .code-block {
+    @apply bg-dark/50 border border-white/10 rounded-lg p-4 font-mono text-sm;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/70;
+}
